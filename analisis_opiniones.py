@@ -4,12 +4,10 @@ import pandas as pd
 import matplotlib.pyplot as plt
 from sklearn.feature_extraction.text import TfidfVectorizer
 
-# cargo el csv con ruta relativa para que funcione en github y codespaces
+
 datos = pd.read_csv("dataset_opiniones.csv")
 
-# ==========================================
-# 1. EXPLORACION INICIAL
-# ==========================================
+
 print("--- PASO 1: EXPLORACION INICIAL ---")
 print("Total de comentarios:", len(datos))
 
@@ -25,7 +23,7 @@ print(datos["polaridad_referencia"].value_counts())
 print("\nTabla area vs polaridad:")
 print(pd.crosstab(datos["area"], datos["polaridad_referencia"]))
 
-# cuento las palabras de cada comentario para sacar el promedio
+
 suma_palabras = 0
 for texto in datos["comentario"]:
     palabras = str(texto).split()
@@ -35,9 +33,7 @@ promedio_palabras = suma_palabras / len(datos)
 print(f"\nPromedio de palabras por comentario: {promedio_palabras:.2f}")
 
 
-# ==========================================
-# 2. LIMPIEZA Y LEMATIZACION
-# ==========================================
+
 stopwords_es = [
     "de", "la", "que", "el", "en", "y", "a", "los", "del", "se", "las", "por",
     "un", "para", "con", "no", "una", "su", "al", "lo", "como", "mas", "más",
@@ -123,9 +119,7 @@ tabla_5 = datos.head(5)[["id", "comentario", "comentario_limpio"]]
 print(tabla_5.to_string(index=False))
 
 
-# ==========================================
-# 3. EXTRACCION TF-IDF (UNIGRAMAS Y BIGRAMAS)
-# ==========================================
+
 os.makedirs("graficas", exist_ok=True)
 
 # 15 terminos mas relevantes en comentarios negativos
@@ -182,9 +176,6 @@ plt.close()
 print("\n--- PASO 3: GRAFICAS GENERADAS EN 'graficas/' ---")
 
 
-# ==========================================
-# 4. ANALISIS DE SENTIMIENTO POR REGLAS/LEXICO
-# ==========================================
 palabras_positivas = [
     "claridad", "practicos", "prácticos", "practica", "práctica", "rapido", "rápido",
     "amable", "puntuales", "excelente", "buena", "bueno", "buenos", "buenas",
